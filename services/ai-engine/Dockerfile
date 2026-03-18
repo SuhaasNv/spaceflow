@@ -26,7 +26,7 @@ RUN chown app:app app.jar
 
 USER app
 
-EXPOSE 8080
+EXPOSE 8084
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
 

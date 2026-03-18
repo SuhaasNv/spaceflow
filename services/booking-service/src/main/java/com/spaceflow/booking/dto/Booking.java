@@ -5,6 +5,7 @@ import java.time.OffsetDateTime;
 public class Booking {
     private String bookingId;
     private String spaceId;
+    private String spaceName;
     private String ownerReference;
     private OffsetDateTime startTime;
     private OffsetDateTime endTime;
@@ -28,6 +29,14 @@ public class Booking {
 
     public void setSpaceId(String spaceId) {
         this.spaceId = spaceId;
+    }
+
+    public String getSpaceName() {
+        return spaceName;
+    }
+
+    public void setSpaceName(String spaceName) {
+        this.spaceName = spaceName;
     }
 
     public String getOwnerReference() {

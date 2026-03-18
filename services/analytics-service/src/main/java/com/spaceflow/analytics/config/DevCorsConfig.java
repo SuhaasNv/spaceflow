@@ -1,40 +1,33 @@
 package com.spaceflow.analytics.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.core.env.Environment;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
- * Dev/local-only CORS configuration for the Analytics Service.
- *
- * This is intentionally narrow to allow the SpaceFlow frontend
- * (Vite dev server on http://localhost:5173 or Docker frontend on http://localhost:3000)
- * to call the API during local development without opening CORS broadly.
+ * CORS configuration for the Analytics Service.
+ * Allowed origins are driven by the CORS_ALLOWED_ORIGINS environment variable
+ * so the same binary works in local Docker, Railway, and any future environment.
  */
 @Configuration
 public class DevCorsConfig {
 
-    private static final String[] ALLOWED_ORIGINS = {
-        "http://localhost:5173",  // Vite dev server
-        "http://localhost:3000"   // Docker frontend
-    };
+    @Value("${cors.allowed-origins:http://localhost:5173,http://localhost:3000}")
+    private String allowedOriginsConfig;
 
     @Bean
-    public WebMvcConfigurer devCorsWebMvcConfigurer(Environment environment) {
-        // This bean is safe for all profiles but is explicitly intended
-        // for dev/local usage. If needed, we can later gate this by profile.
+    public WebMvcConfigurer analyticsCorsConfigurer() {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
+                String[] origins = allowedOriginsConfig.split(",");
                 registry.addMapping("/**")
-                        .allowedOrigins(ALLOWED_ORIGINS)
-                        .allowedMethods("GET")
+                        .allowedOrigins(origins)
+                        .allowedMethods("GET", "OPTIONS")
                         .allowedHeaders("Authorization", "Content-Type");
             }
         };
     }
 }
-
-

@@ -8,46 +8,52 @@ import { Patterns } from "../pages/Patterns";
 import { Segments } from "../pages/Segments";
 import { Snapshots } from "../pages/Snapshots";
 import { Login } from "../pages/Login";
+import { SignUpPage } from "../pages/SignUpPage";
+import { BookSpace } from "../pages/BookSpace";
+import { MyBookings } from "../pages/MyBookings";
+import { Pricing } from "../pages/Pricing";
+import { Onboarding } from "../pages/Onboarding";
 import { RequireAuth } from "../auth/RequireAuth";
-import { useAuth } from "../auth/useAuth";
-import { isDemoMode } from "../config/demoMode";
-
-// Redirect logged-in users away from login page
-const LoginRoute = () => {
-  const { isAuthenticated, user } = useAuth();
-
-  // If authenticated, redirect to dashboard
-  if (isAuthenticated && user) {
-    return <Navigate to="/app/dashboard" replace />;
-  }
-
-  return <Login />;
-};
-
-// Root route handler - redirects to dashboard in demo mode
-const RootRoute = () => {
-  const demoMode = isDemoMode();
-  
-  if (demoMode) {
-    // Demo mode: Redirect directly to dashboard for frictionless access
-    // TODO: In production, remove demo mode or set VITE_DEMO_AUTH=false
-    return <Navigate to="/app/dashboard" replace />;
-  }
-  
-  // Production mode: Show homepage
-  return <HomePage />;
-};
 
 export const AppRoutes = () => {
   return (
     <Routes>
-      <Route path="/" element={<RootRoute />} />
-      <Route path="/login" element={<LoginRoute />} />
+      <Route path="/" element={<HomePage />} />
+
+      {/* Clerk path-based routing requires the /* wildcard */}
+      <Route path="/login/*" element={<Login />} />
+      <Route path="/signup/*" element={<SignUpPage />} />
+      <Route path="/pricing" element={<Pricing />} />
+      <Route
+        path="/onboarding"
+        element={
+          <RequireAuth>
+            <Onboarding />
+          </RequireAuth>
+        }
+      />
+
       <Route
         path="/app/dashboard"
         element={
           <RequireAuth>
             <Dashboard />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/book-space"
+        element={
+          <RequireAuth>
+            <BookSpace />
+          </RequireAuth>
+        }
+      />
+      <Route
+        path="/app/my-bookings"
+        element={
+          <RequireAuth>
+            <MyBookings />
           </RequireAuth>
         }
       />
@@ -99,7 +105,8 @@ export const AppRoutes = () => {
           </RequireAuth>
         }
       />
-      {/* Redirect old routes to new /app/* structure */}
+
+      {/* Legacy redirect shims */}
       <Route path="/dashboard" element={<Navigate to="/app/dashboard" replace />} />
       <Route path="/utilization" element={<Navigate to="/app/utilization" replace />} />
       <Route path="/booking-usage" element={<Navigate to="/app/booking-usage" replace />} />
@@ -110,6 +117,3 @@ export const AppRoutes = () => {
     </Routes>
   );
 };
-
-
-

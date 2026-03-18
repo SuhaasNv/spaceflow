@@ -1,24 +1,49 @@
-import axios, { AxiosInstance } from "axios";
+import axios, { AxiosInstance, InternalAxiosRequestConfig } from "axios";
+import { getClerkToken } from "../clerk-store";
 
-// Explicit, per-service base URLs to avoid accidental cross-service wiring.
-const authBaseURL = import.meta.env
-  .VITE_AUTH_API_BASE_URL as string | undefined;
+const authBaseURL = import.meta.env.VITE_AUTH_API_BASE_URL as string | undefined;
+const analyticsBaseURL = import.meta.env.VITE_ANALYTICS_API_BASE_URL as string | undefined;
+const aiEngineBaseURL =
+  (import.meta.env.VITE_AI_ENGINE_API_BASE_URL as string | undefined) ||
+  "http://localhost:8084";
+const bookingBaseURL =
+  (import.meta.env.VITE_BOOKING_API_BASE_URL as string | undefined) ||
+  "http://localhost:8082";
 
-const analyticsBaseURL = import.meta.env
-  .VITE_ANALYTICS_API_BASE_URL as string | undefined;
+const attachClerkToken = async (
+  config: InternalAxiosRequestConfig
+): Promise<InternalAxiosRequestConfig> => {
+  const token = await getClerkToken();
+  if (token) {
+    config.headers = config.headers ?? {};
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+};
 
-// Dedicated clients per backend service.
 export const authHttpClient: AxiosInstance = axios.create({
   baseURL: authBaseURL,
-  timeout: 15000
+  timeout: 15000,
 });
+authHttpClient.interceptors.request.use(attachClerkToken);
 
 export const analyticsHttpClient: AxiosInstance = axios.create({
   baseURL: analyticsBaseURL,
-  timeout: 15000
+  timeout: 15000,
 });
+analyticsHttpClient.interceptors.request.use(attachClerkToken);
 
-// Legacy shared client – defaults to analytics, then auth.
-// Prefer using the service-specific clients above in new code.
-export const httpClient: AxiosInstance =
-  analyticsHttpClient ?? authHttpClient;
+export const aiEngineHttpClient: AxiosInstance = axios.create({
+  baseURL: aiEngineBaseURL,
+  timeout: 30000,
+});
+aiEngineHttpClient.interceptors.request.use(attachClerkToken);
+
+export const bookingHttpClient: AxiosInstance = axios.create({
+  baseURL: bookingBaseURL,
+  timeout: 15000,
+});
+bookingHttpClient.interceptors.request.use(attachClerkToken);
+
+// Legacy shared client – kept for backward compatibility.
+export const httpClient: AxiosInstance = analyticsHttpClient ?? authHttpClient;

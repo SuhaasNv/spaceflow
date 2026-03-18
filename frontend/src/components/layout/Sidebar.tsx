@@ -16,6 +16,8 @@ import TimelineIcon from "@mui/icons-material/Timeline";
 import ViewQuiltIcon from "@mui/icons-material/ViewQuilt";
 import GroupsIcon from "@mui/icons-material/Groups";
 import CameraAltIcon from "@mui/icons-material/CameraAlt";
+import MeetingRoomIcon from "@mui/icons-material/MeetingRoom";
+import BookmarksIcon from "@mui/icons-material/Bookmarks";
 import { NavLink } from "react-router-dom";
 
 type SidebarProps = {
@@ -31,16 +33,19 @@ type NavItem = {
   label: string;
   path: string;
   icon: React.ReactNode;
+  group?: string;
 };
 
 const navItems: NavItem[] = [
-  { label: "Dashboard", path: "/app/dashboard", icon: <DashboardIcon /> },
-  { label: "Utilization", path: "/app/utilization", icon: <InsightsIcon /> },
-  { label: "Booking Usage", path: "/app/booking-usage", icon: <TimelineIcon /> },
-  { label: "Recommendations", path: "/app/recommendations", icon: <ViewQuiltIcon /> },
-  { label: "Patterns", path: "/app/patterns", icon: <ViewQuiltIcon /> },
-  { label: "Segments", path: "/app/segments", icon: <GroupsIcon /> },
-  { label: "Snapshots", path: "/app/snapshots", icon: <CameraAltIcon /> }
+  { label: "Dashboard", path: "/app/dashboard", icon: <DashboardIcon />, group: "overview" },
+  { label: "Book a Space", path: "/app/book-space", icon: <MeetingRoomIcon />, group: "bookings" },
+  { label: "My Bookings", path: "/app/my-bookings", icon: <BookmarksIcon />, group: "bookings" },
+  { label: "Utilization", path: "/app/utilization", icon: <InsightsIcon />, group: "analytics" },
+  { label: "Booking Usage", path: "/app/booking-usage", icon: <TimelineIcon />, group: "analytics" },
+  { label: "Recommendations", path: "/app/recommendations", icon: <ViewQuiltIcon />, group: "analytics" },
+  { label: "Patterns", path: "/app/patterns", icon: <ViewQuiltIcon />, group: "analytics" },
+  { label: "Segments", path: "/app/segments", icon: <GroupsIcon />, group: "analytics" },
+  { label: "Snapshots", path: "/app/snapshots", icon: <CameraAltIcon />, group: "analytics" },
 ];
 
 export const Sidebar = ({

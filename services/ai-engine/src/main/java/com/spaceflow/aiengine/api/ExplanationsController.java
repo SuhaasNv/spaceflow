@@ -1,7 +1,7 @@
 package com.spaceflow.aiengine.api;
 
 import com.spaceflow.aiengine.dto.RecommendationExplanation;
-import com.spaceflow.aiengine.service.HeuristicRecommendationService;
+import com.spaceflow.aiengine.service.GeminiRecommendationService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,9 +15,9 @@ import org.springframework.web.bind.annotation.RestController;
 @Validated
 public class ExplanationsController {
 
-    private final HeuristicRecommendationService recommendationService;
+    private final GeminiRecommendationService recommendationService;
 
-    public ExplanationsController(HeuristicRecommendationService recommendationService) {
+    public ExplanationsController(GeminiRecommendationService recommendationService) {
         this.recommendationService = recommendationService;
     }
 
@@ -26,14 +26,7 @@ public class ExplanationsController {
             @PathVariable("recommendationId") String recommendationId,
             @RequestParam(name = "scope", required = false) String scope
     ) {
-        // Explanation generation is deterministic and heuristic-only.
         RecommendationExplanation explanation = recommendationService.explain(recommendationId, scope);
         return ResponseEntity.ok(explanation);
     }
 }
-
-
-
-
-
-

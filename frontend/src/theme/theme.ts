@@ -1,4 +1,4 @@
-import { createTheme, ThemeOptions } from "@mui/material";
+import { createTheme } from "@mui/material";
 
 /**
  * SpaceFlow Dark
@@ -10,7 +10,8 @@ import { createTheme, ThemeOptions } from "@mui/material";
  * - Glassmorphism-lite cards with soft glow
  * - Centralized motion and elevation system
  */
-const spaceFlowDarkOptions: ThemeOptions = {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const spaceFlowDarkOptions: any = {
   palette: {
     mode: "dark",
     background: {
@@ -148,21 +149,14 @@ const spaceFlowDarkOptions: ThemeOptions = {
           borderWidth: 1,
           borderStyle: "solid",
           borderColor: "rgba(148, 163, 184, 0.16)",
-          // Lighter, less saturated glass effect
           backgroundImage:
             "linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 64, 175, 0.65))",
           backdropFilter: "blur(16px)",
           boxShadow:
             "0 18px 45px rgba(15, 23, 42, 0.7), 0 0 0 1px rgba(15, 23, 42, 0.85)",
           overflow: "hidden",
-          transition: (theme) =>
-            theme.transitions.create(
-              ["transform", "box-shadow", "border-color", "background-image"],
-              {
-                duration: theme.transitions.duration.short,
-                easing: theme.transitions.easing.easeOut
-              }
-            )
+          transition:
+            "transform 220ms cubic-bezier(0.05,0.7,0.2,1), box-shadow 220ms cubic-bezier(0.05,0.7,0.2,1), border-color 220ms cubic-bezier(0.05,0.7,0.2,1)"
         }
       }
     },
@@ -183,22 +177,16 @@ const spaceFlowDarkOptions: ThemeOptions = {
           fontWeight: 600,
           textTransform: "none",
           letterSpacing: "0.03em",
-          transition: (theme) =>
-            theme.transitions.create(
-              ["background-color", "box-shadow", "transform"],
-              {
-                duration: theme.transitions.duration.shorter,
-                easing: theme.transitions.easing.easeOut
-              }
-            ),
+          transition:
+            "background-color 180ms cubic-bezier(0.05,0.7,0.2,1), box-shadow 180ms cubic-bezier(0.05,0.7,0.2,1), transform 180ms cubic-bezier(0.05,0.7,0.2,1)",
           "&:hover": {
             transform: "translateY(-1px)"
           },
-          "&:focus-visible": (theme) => ({
+          "&:focus-visible": {
             outline: "2px solid",
-            outlineColor: theme.palette.primary.main,
+            outlineColor: "#4ADE80",
             outlineOffset: 2
-          })
+          }
         },
         containedPrimary: {
           backgroundImage:
@@ -226,16 +214,12 @@ const spaceFlowDarkOptions: ThemeOptions = {
       styleOverrides: {
         paper: {
           borderRight: "1px solid rgba(30, 64, 175, 0.35)",
-          // Darker, flatter than cards – reduce gradient strength
           backgroundImage:
             "linear-gradient(180deg, rgba(10, 16, 32, 0.98), rgba(15, 23, 42, 0.98))",
           backdropFilter: "blur(14px)",
           boxShadow: "4px 0 24px rgba(0, 0, 0, 0.75)",
-          transition: (theme) =>
-            theme.transitions.create(["transform", "box-shadow"], {
-              duration: theme.transitions.duration.enteringScreen,
-              easing: theme.transitions.easing.easeOut
-            })
+          transition:
+            "transform 260ms cubic-bezier(0.05,0.7,0.2,1), box-shadow 260ms cubic-bezier(0.05,0.7,0.2,1)"
         }
       }
     },

@@ -1,18 +1,16 @@
 import { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
 import { Box, CircularProgress } from "@mui/material";
-import { useAuth } from "../context/AuthContext";
-import { isDemoMode } from "../config/demoMode";
+import { useAuth } from "@clerk/react";
 
 interface RequireAuthProps {
   children: ReactNode;
 }
 
 export const RequireAuth = ({ children }: RequireAuthProps) => {
-  const { isAuthenticated, loading } = useAuth();
-  const demoMode = isDemoMode();
+  const { isLoaded, isSignedIn } = useAuth();
 
-  if (loading) {
+  if (!isLoaded) {
     return (
       <Box
         sx={{
@@ -20,7 +18,7 @@ export const RequireAuth = ({ children }: RequireAuthProps) => {
           alignItems: "center",
           justifyContent: "center",
           minHeight: "100vh",
-          bgcolor: "background.default"
+          bgcolor: "background.default",
         }}
       >
         <CircularProgress />
@@ -28,14 +26,7 @@ export const RequireAuth = ({ children }: RequireAuthProps) => {
     );
   }
 
-  // Demo mode: Always allow access (authentication is bypassed)
-  // TODO: In production, remove demo mode or set VITE_DEMO_AUTH=false
-  if (demoMode) {
-    return <>{children}</>;
-  }
-
-  // Production mode: Require authentication
-  if (!isAuthenticated) {
+  if (!isSignedIn) {
     return <Navigate to="/login" replace />;
   }
 

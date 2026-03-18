@@ -8,6 +8,7 @@ public class AvailabilityResponse {
     private String spaceId;
     private OffsetDateTime startTime;
     private OffsetDateTime endTime;
+    private Integer conflictCount;
     private List<ConflictingBooking> conflictingBookings;
 
     public Boolean getAvailable() {
@@ -41,6 +42,9 @@ public class AvailabilityResponse {
     public void setEndTime(OffsetDateTime endTime) {
         this.endTime = endTime;
     }
+
+    public Integer getConflictCount() { return conflictCount; }
+    public void setConflictCount(Integer conflictCount) { this.conflictCount = conflictCount; }
 
     public List<ConflictingBooking> getConflictingBookings() {
         return conflictingBookings;

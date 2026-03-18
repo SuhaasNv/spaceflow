@@ -1,8 +1,10 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { PrimaryButton } from "../common/PrimaryButton";
 import { SectionContainer } from "../common/SectionContainer";
+import { useNavigate } from "react-router-dom";
 
 export const HeroSection = () => {
+  const navigate = useNavigate();
   return (
     <Box
       component="section"
@@ -157,7 +159,7 @@ export const HeroSection = () => {
               mb: { xs: 1, md: 2 }
             }}
           >
-            AI-powered intelligence for modern workplaces
+            Smart Workspaces for Growing Teams
           </Typography>
 
           {/* Subtext */}
@@ -172,13 +174,17 @@ export const HeroSection = () => {
               fontWeight: 400
             }}
           >
-            Understand how space is used, identify patterns, and receive advisory insights to optimize workplace decisions.
+            SpaceFlow gives SMBs and coworking operators real-time workspace intelligence — from instant space booking to Gemini AI-powered utilization insights. Free to get started.
           </Typography>
 
-          {/* CTA Button */}
+          {/* CTA Buttons */}
           <Box
             sx={{
               mt: { xs: 1, md: 2 },
+              display: "flex",
+              gap: 2,
+              flexWrap: "wrap",
+              justifyContent: "center",
               animation: "fadeInUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards",
               opacity: 0,
               transform: "translateY(20px)",
@@ -194,9 +200,31 @@ export const HeroSection = () => {
               }
             }}
           >
-            <PrimaryButton to="/login" size="large">
-              Enter Workspace
+            <PrimaryButton to="/signup" size="large">
+              Start for Free
             </PrimaryButton>
+            <Button
+              size="large"
+              variant="outlined"
+              onClick={() => navigate("/login")}
+              sx={{
+                py: 1.75,
+                px: 4,
+                borderRadius: 999,
+                fontSize: "1rem",
+                fontWeight: 600,
+                letterSpacing: "0.03em",
+                borderColor: "rgba(148, 163, 184, 0.35)",
+                color: "rgba(255,255,255,0.75)",
+                "&:hover": {
+                  borderColor: "rgba(74, 222, 128, 0.5)",
+                  color: "rgba(255,255,255,0.95)",
+                  bgcolor: "rgba(255,255,255,0.04)",
+                },
+              }}
+            >
+              Sign In
+            </Button>
           </Box>
         </Box>
       </SectionContainer>

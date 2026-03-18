@@ -1,31 +1,49 @@
 import { Box, Typography, Grid } from "@mui/material";
 import { SectionContainer } from "../common/SectionContainer";
 import AnalyticsIcon from "@mui/icons-material/Analytics";
-import EventSeatIcon from "@mui/icons-material/EventSeat";
+import MeetingRoomIcon from "@mui/icons-material/MeetingRoom";
 import PsychologyIcon from "@mui/icons-material/Psychology";
 import LightbulbIcon from "@mui/icons-material/Lightbulb";
+import TrendingDownIcon from "@mui/icons-material/TrendingDown";
+import SpeedIcon from "@mui/icons-material/Speed";
 
 const features = [
   {
+    icon: MeetingRoomIcon,
+    title: "Instant Space Booking",
+    description:
+      "Let your team self-serve room and desk reservations in seconds. No more double-bookings or email chains.",
+  },
+  {
     icon: AnalyticsIcon,
-    title: "Space Utilization Analytics",
-    description: "Real-time insights into how your workspace is actually being used."
-  },
-  {
-    icon: EventSeatIcon,
-    title: "Booking vs Actual Usage",
-    description: "Compare planned bookings against actual occupancy patterns."
-  },
-  {
-    icon: PsychologyIcon,
-    title: "Behavioral & Usage Patterns",
-    description: "Identify trends and understand how teams interact with space."
+    title: "Real-Time Utilization",
+    description:
+      "See exactly how your office or coworking floors are being used — by the hour, by the day.",
   },
   {
     icon: LightbulbIcon,
-    title: "AI Advisory Insights",
-    description: "Non-authoritative recommendations to guide workplace optimization decisions."
-  }
+    title: "Gemini AI Recommendations",
+    description:
+      "Powered by Google Gemini 2.0 Flash. Get actionable suggestions to reduce wasted space and cut costs.",
+  },
+  {
+    icon: PsychologyIcon,
+    title: "Behavioral Pattern Analysis",
+    description:
+      "Understand peak times, no-show rates, and team usage habits to make smarter property decisions.",
+  },
+  {
+    icon: TrendingDownIcon,
+    title: "Reduce Wasted Spend",
+    description:
+      "Identify under-used spaces and consolidate footprints — ideal for SMBs watching every dollar.",
+  },
+  {
+    icon: SpeedIcon,
+    title: "Up and Running in Minutes",
+    description:
+      "No enterprise contracts, no long onboarding. Sign up free, invite your team, and go.",
+  },
 ];
 
 export const FeaturesSection = () => {
@@ -67,7 +85,7 @@ export const FeaturesSection = () => {
               mx: "auto"
             }}
           >
-            Enterprise-grade analytics and insights for facilities teams and workplace strategists.
+            Everything an SMB or coworking operator needs to run a smarter office — without the enterprise price tag.
           </Typography>
         </Box>
 
